@@ -1,8 +1,5 @@
-# PW1 – Lexical Analysis (Compiler Design)
+# PW1 – Lexical Analysis 
 
-**Student:** YOUR NAME HERE
-**Group:** YOUR GROUP HERE
-**Language:** Python 3
 
 ## Repository content
 
