@@ -1,0 +1,176 @@
+==================================================
+Test 1
+Source:
+int x = 12;
+
+Tokens:
+  KEYWORD      'int'      (line 1)
+  IDENTIFIER   'x'        (line 1)
+  ASSIGNMENT   '='        (line 1)
+  NUMBER       '12'       (line 1)
+  SEPARATOR    ';'        (line 1)
+
+Errors: none
+
+Total tokens: 5
+  KEYWORD: 1
+  IDENTIFIER: 1
+  ASSIGNMENT: 1
+  NUMBER: 1
+  SEPARATOR: 1
+
+==================================================
+Test 2
+Source:
+float result = 3.14 + value;
+
+Tokens:
+  KEYWORD      'float'    (line 1)
+  IDENTIFIER   'result'   (line 1)
+  ASSIGNMENT   '='        (line 1)
+  NUMBER       '3.14'     (line 1)
+  OPERATOR     '+'        (line 1)
+  IDENTIFIER   'value'    (line 1)
+  SEPARATOR    ';'        (line 1)
+
+Errors: none
+
+Total tokens: 7
+  KEYWORD: 1
+  IDENTIFIER: 2
+  ASSIGNMENT: 1
+  NUMBER: 1
+  OPERATOR: 1
+  SEPARATOR: 1
+
+==================================================
+Test 3
+Source:
+if (x >= 10) {
+    x = x - 1;
+}
+
+Tokens:
+  KEYWORD      'if'       (line 1)
+  SEPARATOR    '('        (line 1)
+  IDENTIFIER   'x'        (line 1)
+  OPERATOR     '>='       (line 1)
+  NUMBER       '10'       (line 1)
+  SEPARATOR    ')'        (line 1)
+  SEPARATOR    '{'        (line 1)
+  IDENTIFIER   'x'        (line 2)
+  ASSIGNMENT   '='        (line 2)
+  IDENTIFIER   'x'        (line 2)
+  OPERATOR     '-'        (line 2)
+  NUMBER       '1'        (line 2)
+  SEPARATOR    ';'        (line 2)
+  SEPARATOR    '}'        (line 3)
+
+Errors: none
+
+Total tokens: 14
+  KEYWORD: 1
+  SEPARATOR: 5
+  IDENTIFIER: 3
+  OPERATOR: 2
+  NUMBER: 2
+  ASSIGNMENT: 1
+
+==================================================
+Test 4
+Source:
+int 2x = 10;
+
+Tokens:
+  KEYWORD      'int'      (line 1)
+  ASSIGNMENT   '='        (line 1)
+  NUMBER       '10'       (line 1)
+  SEPARATOR    ';'        (line 1)
+
+Errors:
+  Lexical error at line 1, column 5: invalid identifier '2x'
+
+Total tokens: 4
+  KEYWORD: 1
+  ASSIGNMENT: 1
+  NUMBER: 1
+  SEPARATOR: 1
+
+==================================================
+Test 5
+Source:
+int x = 10 @ 2;;
+
+Tokens:
+  KEYWORD      'int'      (line 1)
+  IDENTIFIER   'x'        (line 1)
+  ASSIGNMENT   '='        (line 1)
+  NUMBER       '10'       (line 1)
+  NUMBER       '2'        (line 1)
+  SEPARATOR    ';'        (line 1)
+  SEPARATOR    ';'        (line 1)
+
+Errors:
+  Lexical error at line 1, column 12: invalid character '@'
+
+Total tokens: 7
+  KEYWORD: 1
+  IDENTIFIER: 1
+  ASSIGNMENT: 1
+  NUMBER: 2
+  SEPARATOR: 2
+
+==================================================
+Exercise 4
+Source:
+int x = 10; // initialize x
+float y = 2.5;
+
+Tokens:
+  KEYWORD      'int'      (line 1)
+  IDENTIFIER   'x'        (line 1)
+  ASSIGNMENT   '='        (line 1)
+  NUMBER       '10'       (line 1)
+  SEPARATOR    ';'        (line 1)
+  KEYWORD      'float'    (line 2)
+  IDENTIFIER   'y'        (line 2)
+  ASSIGNMENT   '='        (line 2)
+  NUMBER       '2.5'      (line 2)
+  SEPARATOR    ';'        (line 2)
+
+Errors: none
+
+Total tokens: 10
+  KEYWORD: 2
+  IDENTIFIER: 2
+  ASSIGNMENT: 2
+  NUMBER: 2
+  SEPARATOR: 2
+
+==================================================
+Exercise 5
+Source:
+a = b >= 10;
+c == d;
+
+Tokens:
+  IDENTIFIER   'a'        (line 1)
+  ASSIGNMENT   '='        (line 1)
+  IDENTIFIER   'b'        (line 1)
+  OPERATOR     '>='       (line 1)
+  NUMBER       '10'       (line 1)
+  SEPARATOR    ';'        (line 1)
+  IDENTIFIER   'c'        (line 2)
+  OPERATOR     '=='       (line 2)
+  IDENTIFIER   'd'        (line 2)
+  SEPARATOR    ';'        (line 2)
+
+Errors: none
+
+Total tokens: 10
+  IDENTIFIER: 4
+  ASSIGNMENT: 1
+  OPERATOR: 2
+  NUMBER: 1
+  SEPARATOR: 2
+
